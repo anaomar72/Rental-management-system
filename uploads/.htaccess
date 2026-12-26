@@ -1,0 +1,5 @@
+# Uploaded files are photos. Never run or serve scripts from here.
+Options -Indexes -ExecCGI
+<FilesMatch "(?i)\.(php\d*|phtml|phar|phps|cgi|pl|py|asp|aspx|shtml|html?|svg|js)(\.|$)">
+    Require all denied
+</FilesMatch>

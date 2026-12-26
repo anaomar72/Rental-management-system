@@ -1,0 +1,7 @@
+# Do not list the files in a folder.
+Options -Indexes
+
+# These folders are for PHP and for us, not for visitors.
+RewriteEngine On
+RewriteRule ^(config|includes|database|design-reference|docs)(/|$) - [F,L,NC]
+RewriteRule \.md$ - [F,L,NC]

@@ -1,0 +1,25 @@
+# Pictures uploaded by users. The folders are created again automatically.
+# uploads/.htaccess is NOT ignored, because it protects that folder.
+/uploads/profiles/
+/uploads/properties/
+
+# Database backups. The files in database/ are still included.
+/*.sql
+/backups/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Editors and operating systems
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Only needed on my own computer: the original design and the presentation notes
+/design-reference/
+/docs/

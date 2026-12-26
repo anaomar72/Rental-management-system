@@ -1,0 +1,71 @@
+/* Shared styles, copied from the EstateFlow design. */
+*{box-sizing:border-box}body{margin:0;background:#FAF9F6;color:#1C2636;font-family:Inter,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}a{color:#285F5C}a:hover{color:#14243A}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid #347C78;outline-offset:2px}.side :focus-visible{outline-color:#C5A46D}
+a,button,.fld,.pc img{transition:background-color .16s,border-color .16s,color .16s,transform .5s}
+.bp:hover{background:#22395A!important;color:#fff!important}.bs:hover{border-color:#14243A!important;background:#F1F3F5!important}.bt:hover{background:#285F5C!important;color:#fff!important}.bg:hover{background:#E5EFEE!important}.bd:hover{background:#7F2D27!important}.bgold:hover{background:#D3B682!important}.bn:hover{border-color:#fff!important;color:#fff!important}
+.ib:hover{background:#F1F3F5!important;color:#14243A!important}.fld:hover{border-color:#8C95A1!important}.fld:focus{border-color:#347C78!important;outline:3px solid rgba(52,124,120,.18);outline-offset:0}.fld::placeholder{color:#6B7583}
+.nv:hover{background:rgba(255,255,255,.06)!important;color:#fff!important}.rw:hover td,.rw:hover th{background:#FBFAF7}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0!important}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}.t th,.t td{padding-left:12px!important;padding-right:12px!important}.t tr>:first-child{padding-left:24px!important}.t tr>:last-child{padding-right:24px!important}.pc:hover img{transform:scale(1.025)}.ln:hover{text-decoration:underline!important}
+.scr{position:relative;scrollbar-width:thin;scrollbar-color:#C4C8CE transparent}
+@media(max-width:860px){.app{align-content:flex-start!important}.side nav{scrollbar-width:none}.ttl{flex-basis:120px!important}.mo:nth-child(even){visibility:hidden}.side{width:100%!important;padding:14px 16px!important;gap:10px!important;min-height:0!important}.side nav{flex-direction:row!important;overflow-x:auto}.side .sx{display:none!important}.side .nv{flex:none}.top{padding:12px 16px!important;height:auto!important}.main{padding:24px 16px!important}.hm{display:none!important}.pd{padding-left:20px!important;padding-right:20px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hc:hover,.hc:focus-visible{background:rgba(20,36,58,.03)!important}
+
+/* Homepage: left sidebar on a computer. On a phone its links are in the menu button. */
+.home-layout{display:flex;align-items:flex-start}.home-layout>main{flex:1;min-width:0}
+.home-side{width:224px;flex:none;position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:28px 12px 28px 20px}
+.home-side nav{display:flex;flex-direction:column;gap:22px}
+.with-sidebar>header>.pd{max-width:none!important}
+.phone-menu{display:none}
+@media(max-width:860px){.home-side{display:none}.phone-menu{display:block}.header-row,.header-buttons{column-gap:8px!important}}
+@media(max-width:430px){.header-buttons>.bp{padding:0 10px!important}}
+@media(max-width:379px){.header-buttons>.bp{display:none!important}}
+
+/* Loading circle inside buttons */
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Add Property form only: no line above the first section */
+.property-form fieldset:first-of-type{border-top:0!important}
+
+/* Added for the PHP version. JavaScript opens and closes these. */
+[hidden]{display:none!important}
+@media(min-width:861px){
+  .app.is-collapsed .side{width:80px!important}
+  .app.is-collapsed .side .nv span{display:none}
+}
+
+/* Forms */
+.fld[aria-invalid="true"]{border-color:#9C3B34!important}
+.role-card{border:1.5px solid #D3D3CF;background:#fff}
+.role-card:has(input:checked){border-color:#347C78;background:#F1F7F6}
+label:has(> input.sr:focus-visible){outline:2px solid #347C78;outline-offset:2px;border-radius:4px}
+
+/* Pop-up questions */
+dialog::backdrop{background:rgba(20,36,58,.5)}
+
+/* Small photos on Property Details: the chosen one has a gold border */
+.thumbnail{border:2px solid transparent}
+.thumbnail[aria-pressed="true"]{border-color:#C5A46D}
+
+/* Rental Requests: on a phone, opening a request scrolls down to its details */
+#request-details{scroll-margin-top:1000px}
+@media(max-width:1180px){#request-details{scroll-margin-top:16px}}
+
+/* Charts: the numbers of one month appear on hover, touch or keyboard focus */
+.tip{display:none}
+.hc:hover .tip,.hc:focus .tip{display:block}
+
+/* Printing the Reports page: only the content, without menus and buttons */
+@media print{
+  .side,.top,.no-print{display:none!important}
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .app{background:#fff!important}
+  .main{padding:0!important;gap:18px!important}
+  .t th,.t td{padding-top:7px!important;padding-bottom:7px!important}
+  .app section{break-inside:avoid;box-shadow:none!important}
+}
+
+/* On a phone, the notification panel is placed from the edge of the screen, so that it always fits */
+@media(max-width:860px){#notifications-menu{position:fixed!important;top:auto!important;right:16px!important;width:min(310px,calc(100vw - 32px))!important;margin-top:8px}}
